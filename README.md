@@ -4,7 +4,9 @@
 
 ### Project 2: Backend API Development
 
-CampusConnect is a student portal backend developed using Node.js and Express.js. This project demonstrates RESTful API development, CRUD operations, JSON communication, input validation, HTTP status codes, error handling and frontend-backend integration with CampusConnect Project 1.
+CampusConnect is a student portal backend developed using Node.js and Express.js. This project demonstrates RESTful API development, CRUD operations, JSON communication, input validation, HTTP status codes, error handling, cloud deployment and frontend-backend integration with CampusConnect Project 1.
+
+---
 
 ## 1. Technologies Used
 
@@ -19,6 +21,12 @@ CampusConnect is a student portal backend developed using Node.js and Express.js
 - JavaScript Fetch API
 - VS Code
 - PowerShell
+- Git
+- GitHub
+- Render Cloud Deployment
+- GitHub Pages
+
+---
 
 ## 2. Project Objectives
 
@@ -31,6 +39,11 @@ CampusConnect is a student portal backend developed using Node.js and Express.js
 - Implement HTTP status codes
 - Handle errors
 - Integrate backend with frontend
+- Deploy backend on a cloud platform
+- Connect frontend with the live backend
+- Test publicly accessible API endpoints
+
+---
 
 ## 3. Project Structure
 
@@ -42,7 +55,16 @@ project 2/
 └── README.md
 ```
 
-## 4. Installation
+| File | Description |
+|------|-------------|
+| server.js | Main backend server and REST API implementation |
+| package.json | Project configuration and dependencies |
+| package-lock.json | Dependency version information |
+| README.md | Project documentation and testing details |
+
+---
+
+## 4. Installation and Local Execution
 
 Install the dependencies:
 
@@ -68,7 +90,73 @@ Testing was performed on:
 http://localhost:3001
 ```
 
-## 5. REST API Endpoints
+### Expected Server Response
+
+Open the backend URL in a browser.
+
+```json
+{
+  "success": true,
+  "message": "CampusConnect Backend is running"
+}
+```
+
+Status Code: `200 OK`
+
+---
+
+## 5. Live Backend Deployment
+
+The CampusConnect Backend API is successfully deployed on Render and is publicly accessible through the internet.
+
+### Live Backend URL
+
+https://decodelabs-project-2-campusconnect.onrender.com
+
+### Deployment Details
+
+| Parameter | Details |
+|-----------|---------|
+| Hosting Platform | Render |
+| Runtime | Node.js |
+| Framework | Express.js |
+| Build Command | npm install |
+| Start Command | node server.js |
+| Hosting Plan | Free |
+| Deployment Status | Successfully Deployed |
+| Source Code Hosting | GitHub |
+| Communication Format | JSON |
+
+### Live Server Status
+
+https://decodelabs-project-2-campusconnect.onrender.com/
+
+### Expected Response
+
+```json
+{
+  "success": true,
+  "message": "CampusConnect Backend is running"
+}
+```
+
+### Benefits of Cloud Deployment
+
+- Backend is publicly accessible.
+- Localhost is not required to access the deployed API.
+- Frontend and backend can communicate over the internet.
+- API endpoints can be tested using a web browser or API testing tools.
+- The deployed backend can be accessed through its public URL.
+
+---
+
+## 6. REST API Endpoints
+
+Base URL:
+
+```text
+https://decodelabs-project-2-campusconnect.onrender.com
+```
 
 | Method | Endpoint | Description |
 |--------|----------|-------------|
@@ -85,7 +173,22 @@ http://localhost:3001
 
 A compatibility endpoint `/api/student/:id` is also available for the existing frontend.
 
-## 6. HTTP Methods
+### Publicly Accessible GET Endpoints
+
+| API | Live URL |
+|-----|----------|
+| Server Status | [Open API](https://decodelabs-project-2-campusconnect.onrender.com/) |
+| All Students | [Open API](https://decodelabs-project-2-campusconnect.onrender.com/api/students) |
+| Announcements | [Open API](https://decodelabs-project-2-campusconnect.onrender.com/api/announcements) |
+| Resources | [Open API](https://decodelabs-project-2-campusconnect.onrender.com/api/resources) |
+
+These GET endpoints can be opened directly in a web browser.
+
+POST, PUT and DELETE endpoints require appropriate HTTP requests and cannot be fully tested by simply entering their URLs in a browser.
+
+---
+
+## 7. HTTP Methods
 
 | Method | Operation | Purpose |
 |--------|-----------|---------|
@@ -94,21 +197,43 @@ A compatibility endpoint `/api/student/:id` is also available for the existing f
 | PUT | Update | Replace editable student data |
 | DELETE | Delete | Remove data |
 
-## 7. CRUD Operations
+---
 
-- Create — POST
-- Read — GET
-- Update — PUT
-- Delete — DELETE
+## 8. CRUD Operations
 
-## 8. API Documentation and Examples
+CRUD represents the four basic operations performed on application data.
 
-### GET — Server Status
+| Operation | HTTP Method | Function |
+|-----------|-------------|----------|
+| Create | POST | Create a new student |
+| Read | GET | Retrieve student information |
+| Update | PUT | Modify student information |
+| Delete | DELETE | Remove a student |
+
+---
+
+## 9. API Documentation and Examples
+
+The following examples demonstrate the API request structure, expected JSON responses and HTTP status codes.
+
+For live testing, use the deployed base URL:
+
+```text
+https://decodelabs-project-2-campusconnect.onrender.com
+```
+
+### 9.1 GET — Server Status
 
 Endpoint:
 
 ```http
 GET /
+```
+
+Live URL:
+
+```text
+https://decodelabs-project-2-campusconnect.onrender.com/
 ```
 
 Example response:
@@ -122,12 +247,20 @@ Example response:
 
 Status Code: `200 OK`
 
-### GET — All Students
+---
+
+### 9.2 GET — All Students
 
 Endpoint:
 
 ```http
 GET /api/students
+```
+
+Live URL:
+
+```text
+https://decodelabs-project-2-campusconnect.onrender.com/api/students
 ```
 
 Example response when no students are available:
@@ -141,7 +274,9 @@ Example response when no students are available:
 
 Status Code: `200 OK`
 
-### GET — Single Student
+---
+
+### 9.3 GET — Single Student
 
 Endpoint:
 
@@ -151,9 +286,21 @@ GET /api/students/:id
 
 Replace `:id` with an existing student ID.
 
+Example:
+
+```http
+GET /api/students/123
+```
+
 Status Code: `200 OK`
 
-### POST — Create Student
+If the requested student does not exist:
+
+Status Code: `404 Not Found`
+
+---
+
+### 9.4 POST — Create Student
 
 Endpoint:
 
@@ -191,7 +338,9 @@ Example response:
 
 Status Code: `201 Created`
 
-### PUT — Update Student
+---
+
+### 9.5 PUT — Update Student
 
 Endpoint:
 
@@ -231,7 +380,9 @@ Example response:
 
 Status Code: `200 OK`
 
-### DELETE — Delete Student
+---
+
+### 9.6 DELETE — Delete Student
 
 Endpoint:
 
@@ -245,7 +396,9 @@ Status Code: `204 No Content`
 
 The student is removed successfully. No response body is returned.
 
-### POST — Student Login
+---
+
+### 9.7 POST — Student Login
 
 Endpoint:
 
@@ -265,9 +418,15 @@ Request body:
 
 Status Code: `200 OK`
 
-Description: Validates the submitted details and creates or retrieves a temporary demo student record.
+Description:
 
-### GET — Announcements
+Validates the submitted details and creates or retrieves a temporary demo student record.
+
+This login is intended for demonstration and frontend integration. It is not a production authentication system.
+
+---
+
+### 9.8 GET — Announcements
 
 Endpoint:
 
@@ -275,11 +434,19 @@ Endpoint:
 GET /api/announcements
 ```
 
+Live URL:
+
+```text
+https://decodelabs-project-2-campusconnect.onrender.com/api/announcements
+```
+
 Status Code: `200 OK`
 
 Description: Retrieves campus announcements.
 
-### GET — Resources
+---
+
+### 9.9 GET — Resources
 
 Endpoint:
 
@@ -287,11 +454,19 @@ Endpoint:
 GET /api/resources
 ```
 
+Live URL:
+
+```text
+https://decodelabs-project-2-campusconnect.onrender.com/api/resources
+```
+
 Status Code: `200 OK`
 
 Description: Retrieves academic resources.
 
-### POST — Contact Form
+---
+
+### 9.10 POST — Contact Form
 
 Endpoint:
 
@@ -321,7 +496,11 @@ Example response:
 
 Status Code: `201 Created`
 
-## 9. Input Validation
+---
+
+## 10. Input Validation
+
+Input validation is used to prevent invalid or incomplete data from being processed by the backend.
 
 ### Syntactic Validation
 
@@ -333,14 +512,18 @@ Status Code: `201 Created`
 
 ### Semantic Validation
 
-- Student name must contain at least two characters
-- Duplicate student email is rejected
-- Attendance must be between 0% and 100%
-- CGPA must be between 0 and 10
-- Course and contact message must not be empty
-- Existing student records must be found before updating or deleting
+- Student name must contain at least two characters.
+- Duplicate student email is rejected.
+- Attendance must be between 0% and 100%.
+- CGPA must be between 0 and 10.
+- Course and contact message must not be empty.
+- Existing student records must be found before updating or deleting.
 
-## 10. HTTP Status Codes
+---
+
+## 11. HTTP Status Codes
+
+HTTP status codes communicate the result of a client's request.
 
 | Status Code | Meaning | Usage |
 |-------------|---------|-------|
@@ -361,19 +544,87 @@ Status Code: `201 Created`
 }
 ```
 
-## 11. Middleware
+### 200 OK
+
+Indicates that the request has been processed successfully.
+
+Example:
+
+```http
+GET /api/announcements
+```
+
+### 201 Created
+
+Indicates that a new record or resource has been successfully created.
+
+Example:
+
+```http
+POST /api/students
+```
+
+### 204 No Content
+
+Indicates that the operation was successful and no response body is returned.
+
+Example:
+
+```http
+DELETE /api/students/:id
+```
+
+### 400 Bad Request
+
+Indicates that the submitted request contains invalid or incomplete data.
+
+### 404 Not Found
+
+Indicates that the requested endpoint or resource does not exist.
+
+Live 404 testing URL:
+
+https://decodelabs-project-2-campusconnect.onrender.com/abcxyz
+
+This URL can be used to demonstrate the unknown endpoint error handling.
+
+### 409 Conflict
+
+Indicates a conflict with existing data, such as a duplicate student email.
+
+### 500 Internal Server Error
+
+Indicates that an unexpected error occurred while processing the request.
+
+The backend includes error-handling logic for unexpected server errors.
+
+---
+
+## 12. Middleware
+
+Middleware functions are used to process requests and responses in the Express application.
 
 The following middleware is used:
 
-- `cors()` — Allows cross-origin requests
-- `express.json()` — Parses JSON request bodies
-- Custom validation middleware — Validates student input
-- Error-handling middleware — Handles invalid JSON and server errors
-- 404 middleware — Handles unknown endpoints
+- `cors()` — Allows cross-origin requests.
+- `express.json()` — Parses JSON request bodies.
+- Custom validation logic — Validates student input.
+- Error-handling middleware — Handles invalid JSON and server errors.
+- 404 middleware — Handles unknown endpoints.
 
-## 12. API Testing
+### CORS
 
-The CRUD endpoints were manually tested using a browser and PowerShell.
+Cross-Origin Resource Sharing allows the frontend hosted on GitHub Pages to communicate with the backend hosted on Render.
+
+### JSON Middleware
+
+The Express JSON middleware converts incoming JSON request bodies into JavaScript objects that can be processed by the server.
+
+---
+
+## 13. API Testing
+
+The CRUD endpoints were manually tested using a browser and PowerShell during local development.
 
 ### GET Test
 
@@ -381,7 +632,9 @@ The CRUD endpoints were manually tested using a browser and PowerShell.
 Invoke-RestMethod -Uri "http://localhost:3001/api/students" -Method Get
 ```
 
-Result: PASS
+Result: PASS — Data retrieved successfully.
+
+---
 
 ### POST Test
 
@@ -390,6 +643,8 @@ Invoke-RestMethod -Uri "http://localhost:3001/api/students" -Method Post -Conten
 ```
 
 Result: PASS — Student created successfully.
+
+---
 
 ### PUT Test
 
@@ -400,6 +655,8 @@ Invoke-RestMethod -Uri "http://localhost:3001/api/students/$id" -Method Put -Con
 
 Result: PASS — Student updated successfully.
 
+---
+
 ### DELETE Test
 
 ```powershell
@@ -407,6 +664,8 @@ curl.exe -i -X DELETE "http://localhost:3001/api/students/$id"
 ```
 
 Result: PASS — `204 No Content`
+
+---
 
 ### Final CRUD Testing Results
 
@@ -419,9 +678,100 @@ Result: PASS — `204 No Content`
 
 All four CRUD operations were successfully tested on localhost port 3001.
 
-## 13. Frontend and Backend Integration
+---
+
+## 14. Live Deployment Testing
+
+After cloud deployment, the following publicly accessible endpoints were checked.
+
+| Test | Expected Result | Status |
+|------|----------------|--------|
+| Live Backend | Backend running | Verified |
+| Announcements API | JSON response | Verified |
+| Resources API | JSON response | Verified |
+| Cloud Deployment | Successful deployment | Verified |
+
+### Live Backend Test
+
+URL:
+
+https://decodelabs-project-2-campusconnect.onrender.com
+
+Result: PASS — Backend running successfully.
+
+### Live Announcements API Test
+
+URL:
+
+https://decodelabs-project-2-campusconnect.onrender.com/api/announcements
+
+Result: PASS — Announcements API returned a successful response.
+
+### Live Resources API Test
+
+URL:
+
+https://decodelabs-project-2-campusconnect.onrender.com/api/resources
+
+Result: PASS — Resources API returned a successful response.
+
+### Live CRUD Testing
+
+The CRUD operations were tested locally. The deployed backend also exposes the corresponding API endpoints for live testing using PowerShell, Postman or another REST API client.
+
+### Example Live GET Test
+
+```powershell
+Invoke-RestMethod -Uri "https://decodelabs-project-2-campusconnect.onrender.com/api/students" -Method Get
+```
+
+### Example Live POST Test
+
+```powershell
+Invoke-RestMethod -Uri "https://decodelabs-project-2-campusconnect.onrender.com/api/students" -Method Post -ContentType "application/json" -Body '{"name":"Demo Student","email":"demo@example.com","password":"Demo@123"}'
+```
+
+### Example Live PUT Test
+
+```powershell
+$id = (Invoke-RestMethod -Uri "https://decodelabs-project-2-campusconnect.onrender.com/api/students").data[0].id
+Invoke-RestMethod -Uri "https://decodelabs-project-2-campusconnect.onrender.com/api/students/$id" -Method Put -ContentType "application/json" -Body '{"name":"Updated Demo Student","email":"demo@example.com","course":"Information Technology","attendance":"90%","cgpa":"9.0"}'
+```
+
+### Example Live DELETE Test
+
+```powershell
+curl.exe -i -X DELETE "https://decodelabs-project-2-campusconnect.onrender.com/api/students/$id"
+```
+
+The above live CRUD commands are provided for reproducible API testing. The server uses temporary in-memory storage, so records may disappear when the service restarts.
+
+---
+
+## 15. Frontend and Backend Integration
 
 The backend is integrated with CampusConnect Project 1 using the JavaScript Fetch API.
+
+### Frontend and Backend Hosting
+
+| Component | Platform |
+|-----------|----------|
+| Frontend | GitHub Pages |
+| Backend | Render |
+| Backend Framework | Express.js |
+| Communication | Fetch API |
+| Data Format | JSON |
+| Cross-Origin Communication | CORS |
+
+### Live Frontend Application
+
+https://tanishkajaiswal324-hash.github.io/Decodes-Lab-Project-1---CampusConnect/project%201/announcements.html
+
+### Live Backend Application
+
+https://decodelabs-project-2-campusconnect.onrender.com
+
+### Frontend and Backend Integration Table
 
 | Frontend Feature | Backend Endpoint |
 |------------------|------------------|
@@ -433,7 +783,101 @@ The backend is integrated with CampusConnect Project 1 using the JavaScript Fetc
 
 The frontend sends HTTP requests to the backend and processes JSON responses.
 
-## 14. Features Implemented
+### Frontend API Configuration
+
+The frontend JavaScript uses the following deployed backend base URL:
+
+```javascript
+const API_URL = "https://decodelabs-project-2-campusconnect.onrender.com";
+```
+
+This configuration replaces the local development server address with the publicly accessible backend URL.
+
+### Example Frontend GET Request
+
+```javascript
+fetch(`${API_URL}/api/announcements`)
+  .then(response => response.json())
+  .then(data => console.log(data))
+  .catch(error => console.error(error));
+```
+
+### Example Frontend POST Request
+
+```javascript
+fetch(`${API_URL}/api/contact`, {
+  method: "POST",
+  headers: {
+    "Content-Type": "application/json"
+  },
+  body: JSON.stringify({
+    name: "Test Student",
+    email: "test@gmail.com",
+    subject: "General Inquiry",
+    message: "I need assistance."
+  })
+})
+  .then(response => response.json())
+  .then(data => console.log(data))
+  .catch(error => console.error(error));
+```
+
+---
+
+## 16. System Architecture
+
+CampusConnect follows a client-server architecture.
+
+```text
+        Student / User
+               |
+               v
+     CampusConnect Frontend
+       HTML, CSS, JavaScript
+               |
+               v
+         JavaScript Fetch API
+               |
+         HTTP / HTTPS
+               |
+               v
+       CampusConnect Backend
+          Node.js + Express
+               |
+               v
+         REST API Endpoints
+               |
+               v
+        Input Validation
+               |
+               v
+       In-Memory Data Storage
+               |
+               v
+          JSON Response
+               |
+               v
+       Frontend Display
+```
+
+### Request and Response Flow
+
+1. The student interacts with the frontend.
+2. The frontend generates an HTTP request.
+3. The Fetch API sends the request to the backend.
+4. The Express server receives the request.
+5. The server identifies the corresponding API endpoint.
+6. Input validation is performed where required.
+7. The server processes the requested operation.
+8. A JSON response is generated.
+9. An appropriate HTTP status code is returned.
+10. The frontend processes and displays the response.
+
+---
+
+## 17. Features Implemented
+
+### Backend Features
 
 - RESTful API development
 - CRUD operations
@@ -449,8 +893,48 @@ The frontend sends HTTP requests to the backend and processes JSON responses.
 - Express middleware
 - Frontend-backend integration
 - Manual API testing
+- Cloud deployment using Render
+- Publicly accessible API endpoints
+- GitHub repository hosting
 
-## 15. Current Limitations
+### Student Management Features
+
+- Create student records
+- Retrieve student records
+- Retrieve individual student details
+- Update student information
+- Delete student records
+- Validate duplicate email addresses
+
+### Campus Portal Features
+
+- Student login
+- Student dashboard API support
+- Campus announcements
+- Academic resources
+- Contact form submission
+
+---
+
+## 18. Security and Validation Considerations
+
+The application includes basic validation and error handling suitable for an internship demonstration project.
+
+Implemented considerations:
+
+- Required input validation
+- Email format validation
+- Duplicate email detection
+- JSON parsing
+- Invalid request handling
+- Unknown endpoint handling
+- Centralized server error handling
+
+The current implementation is a demonstration backend and is not intended for production use.
+
+---
+
+## 19. Current Limitations
 
 - Data is stored temporarily in memory.
 - Data is lost when the server restarts.
@@ -458,29 +942,111 @@ The frontend sends HTTP requests to the backend and processes JSON responses.
 - Real password authentication is not implemented.
 - No permanent database is connected.
 - Contact messages are not sent through email.
-- Online deployment is not configured.
+- User authorization is not implemented.
+- The free cloud hosting service may introduce a delay when starting an inactive server.
 
-## 16. Future Improvements
+---
+
+## 20. Future Improvements
 
 - Database integration
 - Secure authentication
 - Password hashing
 - Persistent data storage
-- Authorization
+- User authorization
 - Email notifications
-- Online deployment
+- Role-based access control
+- API authentication tokens
+- Automated API testing
+- Production-level security
+- Improved database management
+- Additional student portal features
 
-## 17. Conclusion
+---
+
+## 21. Conclusion
 
 CampusConnect Backend API successfully demonstrates the practical implementation of RESTful API development using Node.js and Express.js.
 
-The project implements CRUD operations through GET, POST, PUT and DELETE methods, along with JSON communication, data validation, HTTP status codes and error handling.
+The project implements CRUD operations through GET, POST, PUT and DELETE methods, along with JSON communication, data validation, HTTP status codes, middleware and error handling.
 
-All four CRUD methods were manually tested successfully. The backend provides API support for the CampusConnect frontend developed in Project 1.
+All four CRUD methods were manually tested successfully during local development.
 
-## Internship
+The backend is deployed on Render and provides publicly accessible API support for the CampusConnect frontend developed in Project 1.
 
-**Organization:** DecodeLabs  
-**Domain:** Full Stack Development  
-**Project:** Backend API Development  
+The project demonstrates the complete workflow of backend development, local testing, frontend-backend integration and cloud deployment.
+
+---
+
+## 22. Project Links
+
+### Project 2 — Backend GitHub Repository
+
+https://github.com/tanishkajaiswal324-hash/DecodeLabs-Project-2-CampusConnect-Backend
+
+### Project 1 — Live Frontend
+
+https://tanishkajaiswal324-hash.github.io/Decodes-Lab-Project-1---CampusConnect/project%201/announcements.html
+
+### Project 2 — Live Backend
+
+https://decodelabs-project-2-campusconnect.onrender.com
+
+### Live Announcements API
+
+https://decodelabs-project-2-campusconnect.onrender.com/api/announcements
+
+### Live Resources API
+
+https://decodelabs-project-2-campusconnect.onrender.com/api/resources
+
+### Live Error Handling Endpoint
+
+https://decodelabs-project-2-campusconnect.onrender.com/abcxyz
+
+---
+
+## 23. How to Review This Project
+
+The evaluator can review the project using the following steps:
+
+1. Open the GitHub backend repository.
+2. Review the source code in `server.js`.
+3. Review the dependencies in `package.json`.
+4. Read the API documentation in `README.md`.
+5. Open the live backend URL.
+6. Test the publicly accessible GET endpoints.
+7. Review the CRUD request and response examples.
+8. Test POST, PUT and DELETE requests using an API client.
+9. Open the live CampusConnect frontend.
+10. Review the frontend-backend integration.
+
+---
+
+## Internship Details
+
+**Organization:** DecodeLabs
+
+**Domain:** Full Stack Development
+
+**Project Number:** 2
+
+**Project Title:** Backend API Development
+
 **Application:** CampusConnect
+
+**Backend Technology:** Node.js and Express.js
+
+**Frontend Hosting:** GitHub Pages
+
+**Backend Hosting:** Render
+
+**Project Status:** Completed and Deployed
+
+---
+
+## Developer
+
+**Tanishka Jaiswal**
+
+DecodeLabs Full Stack Development Internship
